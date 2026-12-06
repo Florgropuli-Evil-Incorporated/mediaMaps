@@ -2,8 +2,7 @@
 # Routes for mediamaps.com
 # --------------------------------------------
 
-from flask import Blueprint, render_template, send_from_directory, current_app
-import os
+from flask import Blueprint, current_app, render_template, send_from_directory
 
 routes = Blueprint("routes", __name__)
 
@@ -11,6 +10,31 @@ routes = Blueprint("routes", __name__)
 @routes.route("/")
 def home():
     return render_template("home.html")
+
+
+@routes.route("/map")
+def map():
+    return render_template("map.html")
+
+
+@routes.route("/profile")
+def profile():
+    return render_template("profile.html")
+
+
+@routes.route("/friends")
+def friends():
+    return render_template("friends.html")
+
+
+@routes.route("/settings")
+def settings():
+    return render_template("settings.html")
+
+
+@routes.route("/about")
+def about():
+    return render_template("about.html")
 
 
 @routes.route("/.well-known/security.txt")

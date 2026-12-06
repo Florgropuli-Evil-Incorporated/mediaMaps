@@ -1,6 +1,7 @@
-from flask import Flask
-from dotenv import load_dotenv
 import os
+
+from dotenv import load_dotenv
+from flask import Flask
 
 env_path = os.path.join(os.path.dirname(__file__), "passwords.env")
 load_dotenv(env_path)
