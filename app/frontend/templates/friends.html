@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Friends · mediaMaps</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='landing_theme.css') }}">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  {% include "_navbar.html" %}
+</body>
+</html>

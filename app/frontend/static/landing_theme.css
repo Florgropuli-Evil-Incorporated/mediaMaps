@@ -9,3 +9,128 @@
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-heading: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
+
+.site-navbar {
+  width: 100%;
+  background: var(--accent);
+  color: var(--text);
+  box-sizing: border-box;
+}
+
+.navbar-inner {
+  width: 100%;
+  min-height: clamp(64px, 3.333vw, 96px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(24px, 1.25vw, 36px);
+  padding: 0 clamp(24px, 1.25vw, 36px);
+  box-sizing: border-box;
+}
+
+.menu-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hamburger {
+  width: clamp(44px, 2.3vw, 66px);
+  height: clamp(44px, 2.3vw, 66px);
+  flex: 0 0 auto;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px, 0.26vw, 8px);
+  cursor: pointer;
+  border-radius: clamp(6px, 0.31vw, 9px);
+}
+
+.hamburger:hover,
+.hamburger:focus-within {
+  color: var(--bg);
+  background: rgba(219, 245, 244, 0.12);
+}
+
+.hamburger span {
+  width: clamp(22px, 1.15vw, 33px);
+  height: clamp(2px, 0.104vw, 3px);
+  background: var(--bg);
+  border-radius: 2px;
+}
+
+.menu-options {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 0.42vw, 12px);
+  flex: 1;
+  justify-content: space-evenly;
+}
+
+.menu-options a {
+  color: var(--bg);
+  text-decoration: none;
+  font-size: clamp(0.95rem, 0.79vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: clamp(12px, 0.625vw, 18px) clamp(10px, 0.52vw, 15px);
+  border-radius: clamp(6px, 0.31vw, 9px);
+}
+
+.menu-options a:hover,
+.menu-options a:focus-visible {
+  background: var(--bg);
+  color: var(--muted);
+  outline: none;
+}
+
+.about-link {
+  flex: 0 0 auto;
+  color: var(--text);
+  text-decoration: none;
+  font-size: clamp(0.95rem, 0.79vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: clamp(12px, 0.625vw, 18px) clamp(10px, 0.52vw, 15px);
+  border: 2px solid var(--text);
+  border-radius: clamp(6px, 0.31vw, 9px);
+}
+
+.about-link:hover,
+.about-link:focus-visible {
+  background: var(--bg);
+  color: var(--muted);
+  border-color: var(--muted);
+  outline: none;
+}
+
+@media (max-width: 700px) {
+  .navbar-inner {
+    position: relative;
+    padding: 0 16px;
+  }
+
+  .menu-options {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    display: none;
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 16px 16px;
+    background: var(--text);
+    box-sizing: border-box;
+  }
+
+  .menu-options a {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .menu-toggle:checked ~ .menu-options {
+    display: flex;
+  }
+}
