@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Home · mediaMaps</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='landing_theme.css') }}">
+{% from "_review_card.html" import review_card %}
   <style>
     body {
       margin: 0;
@@ -19,5 +20,12 @@
 </head>
 <body>
   {% include "_navbar.html" %}
+  <main class="review-list">
+    {% for review in reviews %}
+    {{ review_card(review) }}
+    {% else %}
+    <p class="review-empty">No reviews yet.</p>
+    {% endfor %}
+  </main>
 </body>
 </html>

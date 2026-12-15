@@ -11,7 +11,18 @@ routes = Blueprint("routes", __name__)
 
 @routes.route("/")
 def home():
-    return render_template("home.html")
+    With get_db().cursor() as cur:
+         cur.execute("""
+            SELECT p.postID, p.postContent, p.likeCount, p.timestamp,
+                   m.name AS mediaName, m.rating, u.username
+            FROM POSTS p
+            JOIN MEDIA m ON m.mediaID = p.mediaID
+            JOIN USER u ON u.userID = p.userID
+            ORDER BY p.timestamp DESC
+            LIMIT 20
+        """)
+        reviews = cur.fetchall()
+    return render_template("home.html", reviews=reviews)
 
 
 @routes.route("/map")
