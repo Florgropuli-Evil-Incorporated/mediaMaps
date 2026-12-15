@@ -4,6 +4,7 @@
 
 from flask import Blueprint, current_app, render_template, send_from_directory
 from .db import get_db
+from flask_login import login_required
 
 routes = Blueprint("routes", __name__)
 
@@ -19,6 +20,7 @@ def map():
 
 
 @routes.route("/profile")
+@login_required #redirect for logged out users
 def profile():
     return render_template("profile.html")
 

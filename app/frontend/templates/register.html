@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up · mediaMaps</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='landing_theme.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+<body>
+  {% include "_navbar.html" %}
+  <main class="auth-page">
+    <form class="auth-card" method="post">
+      <h1>Sign up</h1>
+
+      {% for message in get_flashed_messages() %}
+        <p class="auth-error" role="alert">{{ message }}</p>
+      {% endfor %}
+
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" value="{{ username }}" minlength="3" maxlength="100" autocomplete="username" required autofocus>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" value="{{ email }}" maxlength="100" autocomplete="email" required>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required>
+      <p class="auth-hint">At least 8 characters.</p>
+
+      <label for="confirm">Confirm password</label>
+      <input id="confirm" name="confirm" type="password" minlength="8" autocomplete="new-password" required>
+
+      <button type="submit">Create account</button>
+
+      <p class="auth-switch">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+    </form>
+  </main>
+</body>
+</html>
