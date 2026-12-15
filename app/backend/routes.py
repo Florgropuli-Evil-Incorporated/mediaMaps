@@ -3,6 +3,7 @@
 # --------------------------------------------
 
 from flask import Blueprint, current_app, render_template, send_from_directory
+from .db import get_db
 
 routes = Blueprint("routes", __name__)
 
@@ -44,3 +45,11 @@ def security_txt():
         path="security.txt",
         mimetype="text/plain; charset=utf-8",
     )
+
+""" This Enables a db test view page
+@routes.route("/dbtest")
+def dbtest():
+    with get_db().cursor() as cur:
+        cur.execute("SHOW TABLES")
+        return {"tables": [list(row.values())[0] for row in cur.fetchall()]}
+"""
