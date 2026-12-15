@@ -19,12 +19,12 @@
   box-sizing: border-box;
 }
 
-/* 3 columns: hamburger + home | search | about */
+/* 3 columns: hamburger + home | post + search | about */
 .navbar-inner {
   width: 100%;
   min-height: clamp(64px, 3.333vw, 96px);
   display: grid;
-  grid-template-columns: 1fr minmax(0, 560px) 1fr;
+  grid-template-columns: 1fr minmax(0, 680px) 1fr;
   align-items: center;
   gap: clamp(24px, 1.25vw, 36px);
   padding: 0 clamp(24px, 1.25vw, 36px);
@@ -98,11 +98,53 @@
   outline: none;
 }
 
+/* middle column, post button then search bar */
+.nav-center {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 0.42vw, 12px);
+  min-width: 0; /* lets it shrink on small screens */
+}
+
+/* add post button, not hooked up yet */
+.add-post-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: clamp(40px, 2.08vw, 56px);
+  padding: 0 clamp(14px, 0.73vw, 20px);
+  border: none;
+  border-radius: 999px; /* pill like the search bar */
+  background: var(--text);
+  color: var(--bg);
+  font: inherit;
+  font-size: clamp(0.85rem, 0.7vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+/* plus icon */
+.add-post-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.add-post-btn:hover,
+.add-post-btn:focus-visible {
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+}
+
 /* search bar, not hooked up yet */
 .nav-search {
-  grid-column: 2;
   position: relative;
-  width: 100%;
+  flex: 1; /* takes the rest of the middle column */
+  min-width: 0;
   margin: 0;
 }
 
@@ -310,6 +352,16 @@
 
   .nav-search svg {
     left: 12px;
+  }
+
+  /* post button becomes just a round + */
+  .add-post-btn {
+    width: 40px;
+    padding: 0;
+  }
+
+  .add-post-btn span {
+    display: none;
   }
 
   /* smaller about button so everything fits */

@@ -16,14 +16,27 @@
       </a>
     </div>
 
-    <!-- Search bar: placeholder only, not connected to anything yet -->
-    <form class="nav-search" role="search" action="#">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="7"/>
-        <path d="M21 21l-4.35-4.35"/>
-      </svg>
-      <input type="search" name="q" placeholder="Search…" aria-label="Search" autocomplete="off">
-    </form>
+    <!-- middle of the bar: add post button + search bar -->
+    <div class="nav-center">
+      <!-- add post button, only for logged in users, not hooked up yet -->
+      {% if current_user.is_authenticated %}
+        <button class="add-post-btn" type="button" aria-label="Add post">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          <span>POST</span>
+        </button>
+      {% endif %}
+
+      <!-- Search bar: placeholder only, not connected to anything yet -->
+      <form class="nav-search" role="search" action="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input type="search" name="q" placeholder="Search…" aria-label="Search" autocomplete="off">
+      </form>
+    </div>
 
     <label class="menu-overlay" for="menu-toggle" aria-hidden="true"></label>
     <div class="menu-options">
