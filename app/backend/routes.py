@@ -72,9 +72,6 @@ def profile():
     return render_template("profile.html")
 
 
-@routes.route("/friends")
-def friends():
-    return render_template("friends.html")
 
 
 @routes.route("/settings")
