@@ -1,18 +1,41 @@
 <header class="site-navbar">
   <nav class="navbar-inner" aria-label="Primary navigation">
     <input class="menu-toggle" type="checkbox" id="menu-toggle">
-    <label class="hamburger" for="menu-toggle" aria-label="Toggle navigation menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </label>
+
+    <div class="nav-left">
+      <label class="hamburger" for="menu-toggle" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+      <a class="home-btn" href="/" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5 12 3l9 7.5"/>
+          <path d="M5 9.5V21h5v-6h4v6h5V9.5"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- placeholder search bar-->
+    <form class="nav-search" role="search" action="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="M21 21l-4.35-4.35"/>
+      </svg>
+      <input type="search" name="q" placeholder="Search…" aria-label="Search" autocomplete="off">
+    </form>
+
+    <label class="menu-overlay" for="menu-toggle" aria-hidden="true"></label>
     <div class="menu-options">
+      <label class="menu-close" for="menu-toggle" aria-label="Close navigation menu">&times;</label>
       <a href="/">HOME</a>
       <a href="/map">MAP</a>
       <a href="/profile">PROFILE</a>
       <a href="/friends">FRIENDS</a>
       <a href="/settings">SETTINGS</a>
     </div>
+
     <a class="about-link" href="/about">ABOUT US</a>
   </nav>
 </header>
+<script src="{{ url_for('static', filename='navbar.js') }}" defer></script>
