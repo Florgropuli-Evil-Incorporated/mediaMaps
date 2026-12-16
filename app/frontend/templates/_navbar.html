@@ -16,7 +16,7 @@
       </a>
     </div>
 
-    <!-- placeholder search bar-->
+    <!-- Search bar: placeholder only, not connected to anything yet -->
     <form class="nav-search" role="search" action="#">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <circle cx="11" cy="11" r="7"/>
@@ -33,6 +33,20 @@
       <a href="/profile">PROFILE</a>
       <a href="/friends">FRIENDS</a>
       <a href="/settings">SETTINGS</a>
+
+      <!-- account section at the bottom of the menu -->
+      <div class="menu-account">
+        {% if current_user.is_authenticated %}
+          <span class="menu-user">Logged in as {{ current_user.username }}</span>
+          <form method="post" action="{{ url_for('auth.logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit">LOG OUT</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('auth.login') }}">LOG IN</a>
+          <a href="{{ url_for('auth.register') }}">SIGN UP</a>
+        {% endif %}
+      </div>
     </div>
 
     <a class="about-link" href="/about">ABOUT US</a>

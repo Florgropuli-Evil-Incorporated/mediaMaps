@@ -1,3 +1,4 @@
+/* site colors and fonts */
 :root {
   /* Colors */
   --bg: #dbf5f4;
@@ -10,6 +11,7 @@
   --font-heading: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
+/* green bar across the top */
 .site-navbar {
   width: 100%;
   background: var(--accent);
@@ -17,7 +19,7 @@
   box-sizing: border-box;
 }
 
-/* Three columns: [hamburger + home] [search, centered] [about] */
+/* 3 columns: hamburger + home | search | about */
 .navbar-inner {
   width: 100%;
   min-height: clamp(64px, 3.333vw, 96px);
@@ -29,7 +31,7 @@
   box-sizing: border-box;
 }
 
-/* Left group: hamburger and home button side by side */
+/* left side, hamburger and home next to each other */
 .nav-left {
   grid-column: 1;
   justify-self: start;
@@ -38,80 +40,14 @@
   gap: clamp(4px, 0.21vw, 6px);
 }
 
-/* ---------- Home button ---------- */
-
-.home-btn {
-  width: clamp(44px, 2.3vw, 66px);
-  height: clamp(44px, 2.3vw, 66px);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--bg);
-  border-radius: clamp(6px, 0.31vw, 9px);
-}
-
-.home-btn svg {
-  width: clamp(24px, 1.25vw, 36px);
-  height: clamp(24px, 1.25vw, 36px);
-}
-
-.home-btn:hover,
-.home-btn:focus-visible {
-  background: rgba(219, 245, 244, 0.12);
-  outline: none;
-}
-
-/* ---------- Search bar (not connected yet) ---------- */
-
-.nav-search {
-  grid-column: 2;
-  position: relative;
-  width: 100%;
-  margin: 0;
-}
-
-.nav-search svg {
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 18px;
-  height: 18px;
-  color: var(--muted);
-  pointer-events: none; /* clicks go through the icon to the input */
-}
-
-.nav-search input {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: clamp(40px, 2.08vw, 56px);
-  padding: 0 16px 0 42px; /* left space for the magnifying glass */
-  box-sizing: border-box;
-  border: 2px solid transparent;
-  border-radius: 999px;   /* pill shape */
-  background: var(--bg);
-  color: var(--text);
-  font: inherit;
-  font-size: clamp(0.95rem, 0.79vw, 1.3rem);
-}
-
-.nav-search input::placeholder {
-  color: var(--muted);
-}
-
-.nav-search input:focus {
-  outline: none;
-  border-color: var(--text);
-}
-
-/* Hidden checkbox that stores whether the menu is open */
+/* hidden checkbox, remembers if menu is open */
 .menu-toggle {
   position: absolute;
   opacity: 0;
   pointer-events: none;
 }
 
+/* hamburger button */
 .hamburger {
   width: clamp(44px, 2.3vw, 66px);
   height: clamp(44px, 2.3vw, 66px);
@@ -131,6 +67,7 @@
   background: rgba(219, 245, 244, 0.12);
 }
 
+/* the 3 lines */
 .hamburger span {
   width: clamp(22px, 1.15vw, 33px);
   height: clamp(2px, 0.104vw, 3px);
@@ -138,9 +75,78 @@
   border-radius: 2px;
 }
 
-/* ---------- Slide-out menu ---------- */
+/* home button */
+.home-btn {
+  width: clamp(44px, 2.3vw, 66px);
+  height: clamp(44px, 2.3vw, 66px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bg);
+  border-radius: clamp(6px, 0.31vw, 9px);
+}
 
-/* The menu panel: starts off-screen to the left */
+/* house icon size */
+.home-btn svg {
+  width: clamp(24px, 1.25vw, 36px);
+  height: clamp(24px, 1.25vw, 36px);
+}
+
+.home-btn:hover,
+.home-btn:focus-visible {
+  background: rgba(219, 245, 244, 0.12);
+  outline: none;
+}
+
+/* search bar, not hooked up yet */
+.nav-search {
+  grid-column: 2;
+  position: relative;
+  width: 100%;
+  margin: 0;
+}
+
+/* magnifying glass inside the bar */
+.nav-search svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+  pointer-events: none; /* clicks go to the input */
+}
+
+/* pill shaped input */
+.nav-search input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: clamp(40px, 2.08vw, 56px);
+  padding: 0 16px 0 42px; /* room for the icon */
+  box-sizing: border-box;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: clamp(0.95rem, 0.79vw, 1.3rem);
+}
+
+.nav-search input::placeholder {
+  color: var(--muted);
+}
+
+/* outline when typing */
+.nav-search input:focus {
+  outline: none;
+  border-color: var(--text);
+}
+
+/* side menu code */
+
+/* actual panel, starts off screen left */
 .menu-options {
   position: fixed;
   top: 0;
@@ -151,21 +157,22 @@
   flex-direction: column;
   gap: 4px;
   padding: 72px 16px 16px;
-  background: var(--text);
+  background: var(--accent); /* same green as the bar */
+  box-shadow: 4px 0 16px rgba(0, 0, 0, 0.2); /* edge shadow */
   box-sizing: border-box;
-  z-index: 1002; /* above Leaflet's map controls (z-index 1000) */
+  z-index: 1002; /* above the map buttons */
   transform: translateX(-100%);
-  visibility: hidden; /* keeps hidden links out of the Tab order */
+  visibility: hidden; /* cant tab to links when closed */
   transition: transform 0.3s ease-in-out, visibility 0.3s;
 }
 
-/* When the checkbox is checked, slide the panel in */
+/* checkbox slides panel in */
 .menu-toggle:checked ~ .menu-options {
   transform: translateX(0);
   visibility: visible;
 }
 
-/* Dark background behind the open menu; clicking it closes the menu */
+/* dark background behind the open menu, click to close */
 .menu-overlay {
   position: fixed;
   inset: 0;
@@ -182,7 +189,7 @@
   visibility: visible;
 }
 
-/* The × button inside the panel */
+/* x button in the panel corner */
 .menu-close {
   position: absolute;
   top: 12px;
@@ -199,6 +206,7 @@
   background: rgba(219, 245, 244, 0.12);
 }
 
+/* menu links */
 .menu-options a {
   color: var(--bg);
   text-decoration: none;
@@ -216,8 +224,51 @@
   outline: none;
 }
 
-/* ---------- About link (stays in the top bar) ---------- */
+/* account section, pushed to the bottom of the menu */
+.menu-account {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(219, 245, 244, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
 
+.menu-user {
+  padding: 0 clamp(10px, 0.52vw, 15px);
+  font-size: 0.85rem;
+  color: var(--bg);
+  opacity: 0.8;
+}
+
+.menu-account form {
+  margin: 0;
+}
+
+/* log out button looks like the menu links */
+.menu-account button {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--bg);
+  font: inherit;
+  font-size: clamp(0.95rem, 0.79vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: clamp(12px, 0.625vw, 18px) clamp(10px, 0.52vw, 15px);
+  border-radius: clamp(6px, 0.31vw, 9px);
+}
+
+.menu-account button:hover,
+.menu-account button:focus-visible {
+  background: var(--bg);
+  color: var(--muted);
+  outline: none;
+}
+
+/* about us button on the right */
 .about-link {
   grid-column: 3;
   justify-self: end;
@@ -240,8 +291,9 @@
   outline: none;
 }
 
+/* phones */
 @media (max-width: 700px) {
-  /* On phones the search bar takes whatever space is left */
+  /* search takes the leftover space */
   .navbar-inner {
     grid-template-columns: auto 1fr auto;
     gap: 8px;
@@ -260,6 +312,7 @@
     left: 12px;
   }
 
+  /* smaller about button so everything fits */
   .about-link {
     font-size: 0.8rem;
     padding: 8px 8px;
