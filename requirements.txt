@@ -3,3 +3,7 @@ python-dotenv   # env library
 ruff            # linter
 pytest          # testing framework
 gunicorn        # production flask server
+Flask-Login     # flask login manager library
+Flask-WTF       # form protection
+PyMySQL         # mySQL connection
+cryptography    #needed by PyMySQL

@@ -1,0 +1,20 @@
+{% macro review_card(review) %}
+  <article class="review-card">
+    <header class="review-head">
+      <span class="review-user">@{{ review.username }}</span>
+      <time class="review-time">{{ review.timestamp.strftime("%b %d, %Y") }}</time>
+    </header>
+
+    <h3 class="review-media">{{ review.mediaName }}</h3>
+
+    {% if review.rating is not none %}
+      <p class="review-rating" aria-label="{{ review.rating }} out of 5">
+        {% for i in range(5) %}{{ "★" if i < review.rating|round|int else "☆" }}{% endfor %}
+      </p>
+    {% endif %}
+
+    <p class="review-text">{{ review.postContent }}</p>
+
+    <footer class="review-foot">♥ {{ review.likeCount }}</footer>
+  </article>
+{% endmacro %}

@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Home · mediaMaps</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='landing_theme.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='components.css') }}">
+{% from "_review_card.html" import review_card %}
   <style>
     body {
       margin: 0;
@@ -19,5 +21,16 @@
 </head>
 <body>
   {% include "_navbar.html" %}
+  <main class="review-list">
+    {% for review in reviews %}
+    {{ review_card(review) }}
+    {% else %}
+    {% if current_user.is_authenticated %}
+    <p class="review-empty">You haven't posted any reviews yet. Use + POST to add one.</p>
+  {% else %}
+    <p class="review-empty"><a href="{{ url_for('auth.login') }}">Log in</a> to see your reviews.</p>
+  {% endif %}
+    {% endfor %}
+  </main>
 </body>
 </html>

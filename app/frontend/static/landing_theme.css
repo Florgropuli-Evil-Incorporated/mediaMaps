@@ -19,12 +19,12 @@
   box-sizing: border-box;
 }
 
-/* 3 columns: hamburger + home | search | about */
+/* 3 columns: hamburger + home | post + search | about */
 .navbar-inner {
   width: 100%;
   min-height: clamp(64px, 3.333vw, 96px);
   display: grid;
-  grid-template-columns: 1fr minmax(0, 560px) 1fr;
+  grid-template-columns: 1fr minmax(0, 680px) 1fr;
   align-items: center;
   gap: clamp(24px, 1.25vw, 36px);
   padding: 0 clamp(24px, 1.25vw, 36px);
@@ -98,11 +98,53 @@
   outline: none;
 }
 
+/* middle column, post button then search bar */
+.nav-center {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 0.42vw, 12px);
+  min-width: 0; /* lets it shrink on small screens */
+}
+
+/* add post button, not hooked up yet */
+.add-post-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: clamp(40px, 2.08vw, 56px);
+  padding: 0 clamp(14px, 0.73vw, 20px);
+  border: none;
+  border-radius: 999px; /* pill like the search bar */
+  background: var(--text);
+  color: var(--bg);
+  font: inherit;
+  font-size: clamp(0.85rem, 0.7vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+/* plus icon */
+.add-post-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.add-post-btn:hover,
+.add-post-btn:focus-visible {
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+}
+
 /* search bar, not hooked up yet */
 .nav-search {
-  grid-column: 2;
   position: relative;
-  width: 100%;
+  flex: 1; /* takes the rest of the middle column */
+  min-width: 0;
   margin: 0;
 }
 
@@ -291,6 +333,136 @@
   outline: none;
 }
 
+/* list of review cards */
+.review-list {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 0 0 auto;
+  transform: translateY(10px);
+  padding: 24px 16px 24px clamp(50px, 2vw, 48px) 24px 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* one card */
+.review-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.review-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.review-user { font-weight: 700; color: var(--text); }
+
+.review-media { margin: 8px 0 2px; color: var(--text); }
+
+.review-rating { margin: 0; color: var(--accent); letter-spacing: 2px; }
+
+.review-text { margin: 8px 0; color: #333; line-height: 1.5; }
+
+.review-foot { font-size: 0.85rem; color: var(--muted); }
+
+.review-empty { text-align: center; color: var(--muted); }
+
+/* new post pop up */
+.post-dialog {
+  width: min(480px, 92vw);
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  color: var(--text);
+}
+
+/* dark area behind the pop up */
+.post-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.post-dialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px;
+}
+
+.post-dialog h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+}
+
+.post-dialog label {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.post-dialog select,
+.post-dialog textarea {
+  padding: 10px 12px;
+  border: 2px solid #cfe3e2;
+  border-radius: 8px;
+  font: inherit;
+  color: var(--text);
+  background: #fff;
+}
+
+.post-dialog textarea {
+  resize: vertical;
+}
+
+.post-dialog select:focus,
+.post-dialog textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* character counter under the text box */
+.post-count {
+  margin: 0;
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* cancel and post buttons on the right */
+.post-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.post-actions button {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.post-cancel {
+  background: none;
+  border: 2px solid #cfe3e2;
+  color: var(--muted);
+}
+
+.post-submit {
+  border: none;
+  background: var(--accent);
+  color: #fff;
+}
 /* phones */
 @media (max-width: 700px) {
   /* search takes the leftover space */
@@ -310,6 +482,16 @@
 
   .nav-search svg {
     left: 12px;
+  }
+
+  /* post button becomes just a round + */
+  .add-post-btn {
+    width: 40px;
+    padding: 0;
+  }
+
+  .add-post-btn span {
+    display: none;
   }
 
   /* smaller about button so everything fits */
