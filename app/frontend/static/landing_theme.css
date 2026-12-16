@@ -333,6 +333,135 @@
   outline: none;
 }
 
+/* list of review cards */
+.review-list {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* one card */
+.review-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.review-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.review-user { font-weight: 700; color: var(--text); }
+
+.review-media { margin: 8px 0 2px; color: var(--text); }
+
+.review-rating { margin: 0; color: var(--accent); letter-spacing: 2px; }
+
+.review-text { margin: 8px 0; color: #333; line-height: 1.5; }
+
+.review-foot { font-size: 0.85rem; color: var(--muted); }
+
+.review-empty { text-align: center; color: var(--muted); }
+
+/* new post pop up */
+.post-dialog {
+  width: min(480px, 92vw);
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  color: var(--text);
+}
+
+/* dark area behind the pop up */
+.post-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.post-dialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px;
+}
+
+.post-dialog h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+}
+
+.post-dialog label {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.post-dialog select,
+.post-dialog textarea {
+  padding: 10px 12px;
+  border: 2px solid #cfe3e2;
+  border-radius: 8px;
+  font: inherit;
+  color: var(--text);
+  background: #fff;
+}
+
+.post-dialog textarea {
+  resize: vertical;
+}
+
+.post-dialog select:focus,
+.post-dialog textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* character counter under the text box */
+.post-count {
+  margin: 0;
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* cancel and post buttons on the right */
+.post-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.post-actions button {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.post-cancel {
+  background: none;
+  border: 2px solid #cfe3e2;
+  color: var(--muted);
+}
+
+.post-submit {
+  border: none;
+  background: var(--accent);
+  color: #fff;
+}
 /* phones */
 @media (max-width: 700px) {
   /* search takes the leftover space */
