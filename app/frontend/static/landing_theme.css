@@ -373,7 +373,7 @@
 
 .review-empty { text-align: center; color: var(--muted); }
 
-/* new post pop up */
+/* review post pop up */
 .post-dialog {
   width: min(480px, 92vw);
   padding: 0;
@@ -407,7 +407,7 @@
   color: var(--muted);
 }
 
-.post-dialog select,
+.post-dialog input[type="text"],
 .post-dialog textarea {
   padding: 10px 12px;
   border: 2px solid #cfe3e2;
@@ -421,13 +421,97 @@
   resize: vertical;
 }
 
-.post-dialog select:focus,
+.post-dialog input[type="text"]:focus,
 .post-dialog textarea:focus {
   outline: none;
   border-color: var(--accent);
 }
 
-/* character counter under the text box */
+/* search results list */
+.media-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.media-results button {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border: none;
+  background: none;
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.media-results button:hover {
+  background: var(--bg);
+}
+
+.media-none {
+  padding: 8px 10px;
+  color: var(--muted);
+}
+
+/* "Reviewing: ..." line after picking */
+.media-picked {
+  margin: 4px 0 0;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* star rating */
+.star-rating {
+  margin: 6px 0 0;
+  padding: 0;
+  border: none;
+}
+
+.star-rating legend {
+  padding: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* reversed so the ~ selector can light up the stars to the left */
+.stars {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+/* hide the radio dots but keep them usable by keyboard */
+.stars input {
+  position: absolute;
+  opacity: 0;
+}
+
+.stars label {
+  margin: 0;
+  padding: 0 2px;
+  font-size: 32px;
+  line-height: 1;
+  color: #cfe3e2;
+  cursor: pointer;
+}
+
+.stars input:checked ~ label,
+.stars label:hover,
+.stars label:hover ~ label {
+  color: var(--accent);
+}
+
+.stars input:focus-visible + label {
+  outline: 2px solid var(--text);
+  border-radius: 4px;
+}
+
+/* character counter */
 .post-count {
   margin: 0;
   text-align: right;
@@ -435,7 +519,7 @@
   color: var(--muted);
 }
 
-/* cancel and post buttons on the right */
+/* cancel and post buttons */
 .post-actions {
   display: flex;
   justify-content: flex-end;

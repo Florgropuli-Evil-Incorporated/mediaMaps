@@ -19,13 +19,14 @@ location VARCHAR(100) -- MAYBE CHANGE
 
 CREATE TABLE MEDIA (
 mediaID INT AUTO_INCREMENT PRIMARY KEY,
--- type, HOW ARE WE IMPLEMENTING THIS?
-name VARCHAR(100) NOT NULL,
-releaseYear INT NOT NULL,
-rating FLOAT NOT NULL,
-description VARCHAR(100) NOT NULL,
-genre VARCHAR(20) NOT NULL,
-url VARCHAR(100) NOT NULL
+source VARCHAR(20) NOT NULL, -- which api, 'tmdb' or 'openlibrary'
+externalID VARCHAR(50) NOT NULL, -- id in that api, e.g. 'movie/438631' or '/works/OL893415W'
+type VARCHAR(20) NOT NULL, -- 'movie', 'show' or 'book'
+name VARCHAR(255) NOT NULL,
+releaseYear INT, -- apis dont always have it
+description TEXT,
+imageUrl VARCHAR(500), -- poster or cover
+UNIQUE (source, externalID) -- each item only saved once
 );
 
 
@@ -54,6 +55,7 @@ likeCount INT NOT NULL DEFAULT 0, -- new posts start at 0
 timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP, -- AUTOMATICALLY STORES CURRENT TIMESTAMP
 location VARCHAR(100), -- MAYBE CHANGE
 mediaID INT NOT NULL,
+rating TINYINT NOT NULL CHECK (rating BETWEEN 1 AND 5),
 FOREIGN KEY (userID) REFERENCES USER(userID) ON DELETE CASCADE,
 FOREIGN KEY (mediaID) REFERENCES MEDIA(mediaID)
 );

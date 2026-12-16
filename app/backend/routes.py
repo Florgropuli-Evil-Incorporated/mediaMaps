@@ -6,16 +6,18 @@ from flask import Blueprint, current_app, render_template, send_from_directory, 
 from .db import get_db
 from flask_login import login_required, current_user
 import pymysql
+from . import media_api
 
 routes = Blueprint("routes", __name__)
 
 
 @routes.route("/")
+@login_required
 def home():
     with get_db().cursor() as cur:
          cur.execute("""
             SELECT p.postID, p.postContent, p.likeCount, p.timestamp,
-                   m.name AS mediaName, m.rating, u.username
+                   m.name AS mediaName, p.rating, u.username
             FROM POSTS p
             JOIN MEDIA m ON m.mediaID = p.mediaID
             JOIN USER u ON u.userID = p.userID
@@ -27,38 +29,68 @@ def home():
     return render_template("home.html", reviews=reviews)
 
 
-@routes.route("/api/media")
+@routes.route("/api/media/search")
 @login_required
-def api_media():
-    # list of media for the dropdown in the new post pop up
-    with get_db().cursor() as cur:
-        cur.execute("SELECT mediaID, name, releaseYear FROM MEDIA ORDER BY name")
-        return jsonify(cur.fetchall())
+def media_search():
+   q = request.args.get("q", "").strip()
+   if len(q) < 2:
+        return jsonify([])
+   return jsonify(media_api.search(q))
 
+def get_or_create_media(source, external_id):
+    #Chache function, returns media by mediaID and if its not found it saves it
+    db = get_db()
+    with db.cursor() as cur:
+        cur.execute("SELECT mediaID FROM MEDIA WHERE source = %s AND externalID = %s",
+                    (source, external_id))
+        row = cur.fetchone()
+    if row:
+        return row["mediaID"]  # already saved, no api call needed
+
+    info = media_api.details(source, external_id)
+    if not info or not info["name"]:
+        return None
+
+    with db.cursor() as cur:
+        # if two people save the same item at once, the second just gets the existing id
+        cur.execute(
+            "INSERT INTO MEDIA (source, externalID, type, name, releaseYear, description, imageUrl) "
+            "VALUES (%s, %s, %s, %s, %s, %s, %s) "
+            "ON DUPLICATE KEY UPDATE mediaID = LAST_INSERT_ID(mediaID)",
+            (source, external_id, info["type"], info["name"][:255], info["releaseYear"],
+             info["description"], info["imageUrl"]),
+        )
+        return cur.lastrowid
 
 @routes.route("/posts", methods=["POST"])
 @login_required
 def create_post():
+    source = request.form.get("source", "")
+    external_id = request.form.get("externalID", "")
     content = request.form.get("content", "").strip()
-    media_id = request.form.get("mediaID", type=int)
+    rating = request.form.get("rating", type=int)
 
     # check the form again here, the browser checks can be skipped
-    if not content or len(content) > 500 or media_id is None:
-        flash("Write something and pick what it's about.")
+    if not content or len(content) > 500 or rating not in (1, 2, 3, 4, 5):
+        flash("Pick what it's about, give it a rating, and write your review.")
+        return redirect(url_for("routes.home"))
+
+    media_id = get_or_create_media(source, external_id)
+    if media_id is None:
+        flash("Couldn't find that item, try picking it again.")
         return redirect(url_for("routes.home"))
 
     db = get_db()
     try:
         with db.cursor() as cur:
             cur.execute(
-                "INSERT INTO POSTS (userID, postContent, mediaID) VALUES (%s, %s, %s)",
-                (current_user.id, content, media_id),
+                "INSERT INTO POSTS (userID, postContent, rating, mediaID) VALUES (%s, %s, %s, %s)",
+                (current_user.id, content, rating, media_id),
             )
-        db.commit()
-    except pymysql.err.IntegrityError:
-        # mediaID doesn't exist in MEDIA
+        db.commit()  # saves both the new MEDIA row and the post together
+    except pymysql.err.Error:
         db.rollback()
-        flash("That media item doesn't exist.")
+        flash("Something went wrong saving your review.")
 
     return redirect(url_for("routes.home"))
 
