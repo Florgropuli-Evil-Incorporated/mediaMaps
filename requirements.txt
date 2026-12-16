@@ -7,3 +7,4 @@ Flask-Login     # flask login manager library
 Flask-WTF       # form protection
 PyMySQL         # mySQL connection
 cryptography    #needed by PyMySQL
+requests
