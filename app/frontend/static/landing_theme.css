@@ -337,8 +337,9 @@
 .review-list {
   width: 100%;
   max-width: 640px;
-  margin: 0 auto;
-  padding: 24px 16px;
+  margin: 0 0 0 auto;
+  transform: translateY(10px);
+  padding: 24px 16px 24px clamp(50px, 2vw, 48px) 24px 16px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
