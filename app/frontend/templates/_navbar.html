@@ -63,19 +63,35 @@
     </div>
 
     {% if current_user.is_authenticated %}
-    <!-- new post pop up, opened by the + POST button -->
-    <dialog id="post-dialog" class="post-dialog">
-    <form method="post" action="{{ url_for('routes.create_post') }}">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <!-- new new post pop up, opened by the + POST button -->
+<dialog id="post-dialog" class="post-dialog">
+  <form method="post" action="{{ url_for('routes.create_post') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-      <h2>New post</h2>
+    <h2>New review</h2>
 
-    <label for="post-media">What are you reading or watching?</label>
-    <select id="post-media" name="mediaID" required>
-      <option value="">Loading…</option>
-    </select>
+    <!-- media search -->
+    <label for="media-search">What are you reviewing?</label>
+    <input id="media-search" type="text" placeholder="Search movies, shows, books…" autocomplete="off">
+    <ul id="media-results" class="media-results"></ul>
+    <p id="media-picked" class="media-picked" hidden></p>
+    <input type="hidden" name="source" id="media-source">
+    <input type="hidden" name="externalID" id="media-external-id">
 
-    <label for="post-content">Your thoughts</label>
+    <!-- star rating, listed 5 to 1, CSS flips them -->
+    <fieldset class="star-rating">
+      <legend>Your rating</legend>
+      <div class="stars">
+        <input type="radio" id="star5" name="rating" value="5" required><label for="star5" title="5 stars">★</label>
+        <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="4 stars">★</label>
+        <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="3 stars">★</label>
+        <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="2 stars">★</label>
+        <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="1 star">★</label>
+      </div>
+    </fieldset>
+
+    <!-- review text -->
+    <label for="post-content">Your review</label>
     <textarea id="post-content" name="content" rows="5" maxlength="500" required></textarea>
     <p class="post-count"><span id="post-count">0</span>/500</p>
 
@@ -84,6 +100,7 @@
       <button type="submit" class="post-submit">Post</button>
     </div>
   </form>
+</dialog>
 </dialog>
 {% endif %}
 
