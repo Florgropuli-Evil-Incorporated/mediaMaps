@@ -15,9 +15,9 @@ routes = Blueprint("routes", __name__)
 @login_required
 def home():
     with get_db().cursor() as cur:
-         cur.execute("""
+        cur.execute("""
             SELECT p.postID, p.postContent, p.likeCount, p.timestamp,
-                   m.name AS mediaName, p.rating, u.username
+                   m.name AS mediaName, m.imageUrl, p.rating, u.username
             FROM POSTS p
             JOIN MEDIA m ON m.mediaID = p.mediaID
             JOIN USER u ON u.userID = p.userID
@@ -25,8 +25,8 @@ def home():
             ORDER BY p.timestamp DESC
             LIMIT 20
         """, (current_user.id,))
-    reviews = cur.fetchall()
-    return render_template("home.html", reviews=reviews)
+        reviews = cur.fetchall()   # inside the with, while the cursor is still open
+        return render_template("home.html", reviews=reviews)
 
 
 @routes.route("/api/media/search")

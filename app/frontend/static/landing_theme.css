@@ -338,40 +338,76 @@
   width: 100%;
   max-width: 640px;
   margin: 0 0 0 auto;
-  transform: translateY(10px);
-  padding: 24px 16px 24px clamp(50px, 2vw, 48px) 24px 16px;
+  padding: 24px clamp(16px, 2vw, 48px) 24px 16px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
+  align-items: flex-end;   /* cards line up on the right, each only as wide as it needs */
   gap: 16px;
 }
 
-/* one card */
+/* one card, sized to its text */
 .review-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: fit-content;      /* shrinks for short reviews */
+  min-width: 260px;        /* but never too skinny */
+  max-width: 100%;         /* and never wider than the column */
+  padding: 14px 18px 14px 14px;
+  box-sizing: border-box;
   background: #fff;
   border-radius: 12px;
-  padding: 16px 20px;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
 }
 
-.review-head {
-  display: flex;
-  justify-content: space-between;
+.review-card { cursor: pointer; }
+
+/* full text when clicked */
+.review-card.expanded .review-text {
+  -webkit-line-clamP: unset;
+  line-clamp: unset;
+}
+.review-user {
+  margin: 0 0 2px;
   font-size: 0.85rem;
+  font-weight: 700;
   color: var(--muted);
 }
 
-.review-user { font-weight: 700; color: var(--text); }
+/* small poster or cover */
+.review-thumb {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 84px;            /* 2:3, the shape of posters and book covers */
+  object-fit: cover;       /* crops instead of stretching */
+  border-radius: 6px;
+  background: #e6efef;
+}
 
-.review-media { margin: 8px 0 2px; color: var(--text); }
+.review-body {
+  min-width: 0;            /* lets long text wrap instead of overflowing */
+}
 
-.review-rating { margin: 0; color: var(--accent); letter-spacing: 2px; }
+.review-media {
+  margin: 0 0 2px;
+  font-size: 1.05rem;
+  color: var(--text);
+}
 
-.review-text { margin: 8px 0; color: #333; line-height: 1.5; }
+.review-rating {
+  margin: 0;
+  color: var(--accent);
+  letter-spacing: 2px;
+}
 
-.review-foot { font-size: 0.85rem; color: var(--muted); }
-
-.review-empty { text-align: center; color: var(--muted); }
+.review-text {
+  margin: 6px 0 0;
+  color: #333;
+  line-height: 1.5;
+  white-space: pre-line;    /* keeps line breaks the user typed */
+  overflow-wrap: anywhere;  /* long words or links wrap instead of overflowing */
+}
 
 /* review post pop up */
 .post-dialog {

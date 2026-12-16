@@ -12,6 +12,11 @@ document.querySelectorAll(".nav-search").forEach((form) => {
   form.addEventListener("submit", (e) => e.preventDefault());
 });
 
+// click a review card to show or hide the full text THIS IS IN HERE SO IT LOADS EVERYTIME
+document.querySelectorAll(".review-card").forEach((card) => {
+  card.addEventListener("click", () => card.classList.toggle("expanded"));
+});
+
 // new review pop up code PLEASEEE WORK
 const postDialog = document.getElementById("post-dialog");
 const postBtn = document.getElementById("add-post-btn");
