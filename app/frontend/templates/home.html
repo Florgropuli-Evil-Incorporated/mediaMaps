@@ -25,7 +25,11 @@
     {% for review in reviews %}
     {{ review_card(review) }}
     {% else %}
-    <p class="review-empty">No reviews yet.</p>
+    {% if current_user.is_authenticated %}
+    <p class="review-empty">You haven't posted any reviews yet. Use + POST to add one.</p>
+  {% else %}
+    <p class="review-empty"><a href="{{ url_for('auth.login') }}">Log in</a> to see your reviews.</p>
+  {% endif %}
     {% endfor %}
   </main>
 </body>

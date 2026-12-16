@@ -19,9 +19,10 @@ def home():
             FROM POSTS p
             JOIN MEDIA m ON m.mediaID = p.mediaID
             JOIN USER u ON u.userID = p.userID
+            WHERE p.userID = %s
             ORDER BY p.timestamp DESC
             LIMIT 20
-        """)
+        """, (current_user.id,))
     reviews = cur.fetchall()
     return render_template("home.html", reviews=reviews)
 
