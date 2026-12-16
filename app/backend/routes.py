@@ -61,6 +61,18 @@ def get_or_create_media(source, external_id):
              info["description"], info["imageUrl"]),
         )
         return cur.lastrowid
+    reviews = cur.fetchall()
+    return render_template("home.html", reviews=reviews)
+
+
+@routes.route("/api/media")
+@login_required
+def api_media():
+    # list of media for the dropdown in the new post pop up
+    with get_db().cursor() as cur:
+        cur.execute("SELECT mediaID, name, releaseYear FROM MEDIA ORDER BY name")
+        return jsonify(cur.fetchall())
+
 
 @routes.route("/posts", methods=["POST"])
 @login_required

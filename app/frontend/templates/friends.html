@@ -5,19 +5,91 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Friends · mediaMaps</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='landing_theme.css') }}">
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      font-family: var(--font-body);
-      background: var(--bg);
-      color: var(--text);
-    }
-  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='social.css') }}">
 </head>
+
+{# one small form button, e.g. action("social.accept", user.userID, "Accept") #}
+{% macro action(endpoint, user_id, label, style="") %}
+  <form method="post" action="{{ url_for(endpoint, user_id=user_id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="social-btn {{ style }}">{{ label }}</button>
+  </form>
+{% endmacro %}
+
 <body>
   {% include "_navbar.html" %}
+  <main class="social">
+
+    {% for message in get_flashed_messages() %}
+      <p class="social-flash">{{ message }}</p>
+    {% endfor %}
+
+    <!-- find people -->
+    <section>
+      <h2>Find people</h2>
+      <form class="social-search" method="get">
+        <input type="search" name="q" value="{{ q }}" placeholder="Search usernames…" minlength="2">
+        <button type="submit" class="social-btn">Search</button>
+      </form>
+      {% if q %}
+        <ul class="user-list">
+          {% for user in results %}
+            <li><span>@{{ user.username }}</span>{{ action("social.send_request", user.userID, "Add") }}</li>
+          {% else %}
+            <li class="empty">No one found.</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </section>
+
+    <!-- requests sent to me -->
+    {% if incoming %}
+    <section>
+      <h2>Requests</h2>
+      <ul class="user-list">
+        {% for user in incoming %}
+          <li>
+            <span>@{{ user.username }}</span>
+            <span class="actions">
+              {{ action("social.accept", user.userID, "Accept") }}
+              {{ action("social.remove", user.userID, "Decline", "quiet") }}
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    <!-- my friends -->
+    <section>
+      <h2>Friends ({{ friends|length }})</h2>
+      <ul class="user-list">
+        {% for user in friends %}
+          <li>
+            <span>@{{ user.username }}</span>
+            <span class="actions">
+              {{ action("social.remove", user.userID, "Remove", "quiet") }}
+              {{ action("social.block", user.userID, "Block", "danger") }}
+            </span>
+          </li>
+        {% else %}
+          <li class="empty">No friends yet. Search for people above.</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <!-- requests I sent -->
+    {% if outgoing %}
+    <section>
+      <h2>Sent</h2>
+      <ul class="user-list">
+        {% for user in outgoing %}
+          <li><span>@{{ user.username }}</span>{{ action("social.remove", user.userID, "Cancel", "quiet") }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+  </main>
 </body>
 </html>

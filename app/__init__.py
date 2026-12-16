@@ -39,5 +39,7 @@ def create_app():
 
     app.register_blueprint(routes, url_prefix="/")
     app.register_blueprint(auth)
+    from .backend.social import social
+    app.register_blueprint(social)
 
     return app
